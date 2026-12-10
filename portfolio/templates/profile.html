@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+{% if page == 'about' %}
+<div class="prose"><p>I'm Ashlynn Thomson, a Baylor University student double majoring in Management Information Systems and Entrepreneurship. I'm interested in how teams use AI and software to solve problems for customers and improve everyday operations.</p>
+<p>I enjoy working across the business and technical sides of a project, from defining what users need to building and testing a solution. Long term, I want to start a business that uses technology to solve a problem customers already face.</p></div>
+{% elif page == 'skills' %}
+<div class="grid">
+<section class="card"><h2>AI & automation</h2><p>Chatbase, n8n, LangChain, prompt design, workflow testing</p></section>
+<section class="card"><h2>Programming & web</h2><p>Python, Django, JavaScript, Git, GitHub</p></section>
+<section class="card"><h2>Data & machine learning</h2><p>pandas, scikit-learn, SQL, model evaluation, confusion matrices</p></section>
+</div>
+{% elif page == 'resume' %}
+<div class="prose">
+{% if resume_path %}<a class="button" href="{% static resume_path %}">Download résumé (PDF)</a>{% endif %}
+<h2>Education</h2><p>Baylor University · Management Information Systems and Entrepreneurship · Expected December 2026</p>
+<h2>Selected experience</h2>
+<p><strong>Usability Tester</strong> · UserTesting · Remote · Present<br>
+Evaluate websites and apps by completing test tasks and sharing feedback on the user experience.</p>
+<p><strong>ClickList Clerk</strong> · Kroger · August 2021–May 2022</p>
+<p><strong>Cashier</strong> · Papa John's Pizza · May–August 2021</p>
+<h2>Project work</h2><p>Customer service chatbots, workflow automation, machine learning, and Django applications.</p>
+<a href="{% url 'projects' %}">See my projects →</a></div>
+{% elif page == 'contact' %}
+<div class="prose"><p>I'm interested in opportunities in business technology, AI automation, and analytics.</p>
+{% if email %}<p><a href="mailto:{{ email }}">{{ email }}</a></p>{% endif %}
+{% if linkedin %}<p><a href="{{ linkedin }}">Connect on LinkedIn</a></p>{% endif %}
+{% if not email and not linkedin %}<p class="pending">Contact details pending.</p>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

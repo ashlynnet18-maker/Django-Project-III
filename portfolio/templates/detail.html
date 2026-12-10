@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ project.title }}{% endblock %}
+{% block content %}
+<a class="project-link" href="{% url 'projects' %}">← All projects</a>
+<p class="eyebrow">{{ project.category }}</p>
+<h1>{{ project.title }}</h1>
+<p class="intro">{{ project.summary }}</p>
+{% if project.slug == 'rush-the-river' %}
+{% include 'trailer.html' %}
+{% include 'trailer_changes.html' %}
+{% elif project.slug == 'job-search-agent' %}
+<figure>
+  <video class="project-video" controls playsinline preload="metadata" aria-label="n8n Job Search Agent recording">
+    <source src="{% static 'projects/job-search-demo.mp4' %}" type="video/mp4">
+    <a href="{% static 'projects/job-search-demo.mp4' %}">Download the workflow recording</a>
+  </video>
+  <figcaption>Running the workflow and reviewing job listings in Google Sheets</figcaption>
+</figure>
+{% elif project.slug == 'learning-log' %}
+{% include 'learning_log_screenshots.html' %}
+{% elif project.image_path %}
+<figure>
+<a href="{% static project.image_path %}"><img src="{% static project.image_path %}" alt="{{ project.image_alt }}"></a>
+{% if project.slug == 'handyman-workflow' %}<figcaption>Handyman automation in n8n</figcaption>{% endif %}
+</figure>
+{% if project.slug == 'game-rating-classifier' %}
+<figure>
+<a href="{% static 'projects/classifier-vscode.webp' %}"><img src="{% static 'projects/classifier-vscode.webp' %}" alt="VS Code showing the classifier script, the confusion matrix, and 84.4 percent test accuracy." loading="lazy"></a>
+<figcaption>Classifier code and test output in VS Code</figcaption>
+</figure>
+<div class="grid details">
+<figure>
+<a href="{% static 'projects/classifier-predictions.webp' %}"><img src="{% static 'projects/classifier-predictions.webp' %}" alt="CSV output listing game titles and their predicted ratings." loading="lazy"></a>
+<figcaption>Predicted ratings by game</figcaption>
+</figure>
+<figure>
+<a href="{% static 'projects/classifier-comparison.webp' %}"><img src="{% static 'projects/classifier-comparison.webp' %}" alt="CSV output showing each game’s predicted and actual ratings and whether they matched." loading="lazy"></a>
+<figcaption>Predicted versus actual ratings</figcaption>
+</figure>
+</div>
+{% endif %}
+{% if project.slug == 'handyman-workflow' %}
+<figure>
+<a href="{% static 'projects/n8n-requests.webp' %}"><img src="{% static 'projects/n8n-requests.webp' %}" alt="Google Sheets response log with request timestamps, ZIP codes, and issue descriptions."></a>
+<figcaption>Service requests captured in Google Sheets</figcaption>
+</figure>
+{% endif %}
+{% elif project.steps %}
+<figure class="overview"><figcaption>Project concept</figcaption>
+<ol>{% for step in project.steps %}<li>{{ step }}</li>{% endfor %}</ol></figure>
+{% endif %}
+<div class="grid details">
+{% for heading, value in project.detail_sections %}
+<section class="card"><h2>{{ heading }}</h2>
+{% if value %}<p>{{ value|linebreaksbr }}</p>{% else %}<p class="pending">Details pending.</p>{% endif %}
+</section>
+{% endfor %}
+</div>
+{% if project.github_url or project.demo_url %}
+<p class="links">
+{% if project.github_url %}<a class="button" href="{{ project.github_url }}">GitHub repository</a>{% endif %}
+{% if project.demo_url %}<a class="button" href="{{ project.demo_url }}">Live demo</a>{% endif %}
+</p>
+{% endif %}
+{% endblock %}

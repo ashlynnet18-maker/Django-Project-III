@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+<p class="eyebrow">Baylor University · AI Portfolio</p>
+<h1>AI projects with a business purpose</h1>
+<p class="intro">I'm Ashlynn Thomson, a Baylor student double majoring in Management Information Systems and Entrepreneurship. This portfolio brings together my work in AI, automation, machine learning, and web development.</p>
+<a class="button" href="{% url 'projects' %}">Explore my projects</a>
+</section>
+<h2>Featured projects</h2>
+{% include 'cards.html' %}
+{% endblock %}

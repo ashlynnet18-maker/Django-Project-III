@@ -1,0 +1,10 @@
+<div class="grid">
+{% for project in projects %}
+<article class="card">
+<p class="eyebrow">{{ project.category }}</p>
+<h2><a href="{% url 'detail' project.slug %}">{{ project.title }}</a></h2>
+<p>{{ project.summary }}</p>
+<a class="project-link" href="{% url 'detail' project.slug %}" aria-label="View {{ project.title }}">View project →</a>
+</article>
+{% endfor %}
+</div>
